@@ -82,6 +82,17 @@ export interface ReadingArticle {
 
 export const nomiReadings: ReadingArticle[] = [
   {
+    id: 'dan-koe-fix-your-life-in-1-day',
+    title: '花一天，把人生理顺',
+    subtitle: '先成为那个人，行为自然跟着变——Dan Koe 的一天 30 问：写出反向愿景与愿景',
+    date: '2026-12-07',
+    author: 'Dan Koe',
+    source: 'https://x.com/thedankoe/status/2010751592346030461',
+    language: 'bilingual' as const,
+    content: 'dan-koe-fix-your-life-in-1-day-zh',
+    contentEn: 'dan-koe-fix-your-life-in-1-day-en',
+  },
+  {
     id: 'satya-nadella-20vc',
     title: 'Satya Nadella × 20VC：先假定模型已经失守',
     subtitle: '对齐不会随规模自动到来——用零信任围住智能体、用私有评测把判断留在企业内部；当 token 走向商品化，一家公司最终可能就是它自己的 AI 基准',
