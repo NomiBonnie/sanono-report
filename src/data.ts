@@ -82,6 +82,17 @@ export interface ReadingArticle {
 
 export const nomiReadings: ReadingArticle[] = [
   {
+    id: 'noah-master-the-game-of-money',
+    title: '把钱变成自由：每年一天，写好你的投资操作手册',
+    subtitle: '先想清楚多少钱才够，再守住下限——Noah 的财富整理日与一页纸投资规则',
+    date: '2026-12-11',
+    author: 'Noah',
+    source: 'https://x.com/antibearthesis/status/2130369758831034744',
+    language: 'bilingual' as const,
+    content: 'noah-master-the-game-of-money-zh',
+    contentEn: 'noah-master-the-game-of-money-en',
+  },
+  {
     id: 'dan-koe-fix-your-life-in-1-day',
     title: '花一天，把人生理顺',
     subtitle: '先成为那个人，行为自然跟着变——Dan Koe 的一天 30 问：写出反向愿景与愿景',
