@@ -1,5 +1,5 @@
 import { Routes, Route, NavLink, useParams, useNavigate, useLocation } from 'react-router-dom'
-import { nomiReports, nomiReadings, type Report, type ReadingArticle } from './data'
+import { nomiReports, nomiReadings, wechatArticles, type Report, type ReadingArticle } from './data'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { useState, useEffect, useCallback, useRef } from 'react'
@@ -146,11 +146,12 @@ function Header() {
 function Tabs() {
   const tabs = [
     { to: '/', label: "NOMI's Research" },
+    { to: '/wechat', label: '公众号' },
     { to: '/about', label: 'About' },
   ]
   return (
     <nav className="border-b border-brand-100 dark:border-brand-900 bg-brand-50/80 dark:bg-brand-950/80 backdrop-blur-xl sticky top-[57px] z-40">
-      <div className="max-w-4xl mx-auto px-6 flex gap-8">
+      <div className="max-w-4xl mx-auto px-6 flex gap-5 sm:gap-8 whitespace-nowrap">
         {tabs.map(t => (
           <NavLink
             key={t.to}
@@ -367,12 +368,12 @@ function ReportView() {
   )
 }
 
-function ReadingCard({ article }: { article: ReadingArticle }) {
+function ReadingCard({ article, basePath = '/reading' }: { article: ReadingArticle; basePath?: string }) {
   const navigate = useNavigate()
   const langLabel = article.language === 'zh' ? '中' : article.language === 'en' ? 'EN' : '中英'
   return (
     <button
-      onClick={() => navigate(`/reading/${article.id}`)}
+      onClick={() => navigate(`${basePath}/${article.id}`)}
       className="w-full text-left group py-6 border-b border-brand-100 dark:border-brand-900 transition-colors hover:bg-brand-100/50 dark:hover:bg-brand-900/50 px-2 -mx-2 rounded-lg"
     >
       <div className="flex items-baseline justify-between mb-1">
@@ -423,20 +424,26 @@ function MergedList() {
   )
 }
 
-function ReadingView() {
+function WechatList() {
+  const articles = [...wechatArticles].sort((a, b) => b.date.localeCompare(a.date))
+  if (articles.length === 0) return <div className="py-20 text-center"><p className="text-sm text-brand-400 dark:text-brand-600 font-light">Nothing here yet.</p></div>
+  return <div className="divide-y-0">{articles.map(a => <ReadingCard key={a.id} article={a} basePath="/wechat" />)}</div>
+}
+
+function ReadingView({ articles = nomiReadings, basePath = '/reading', backTo = '/' }: { articles?: ReadingArticle[]; basePath?: string; backTo?: string }) {
   const { id, lang: langParam } = useParams()
   const navigate = useNavigate()
   const [content, setContent] = useState<string>('')
   const [loading, setLoading] = useState(true)
   const lang = (langParam === 'en' || langParam === 'easy') ? langParam : 'zh'
   const setLang = (l: 'zh' | 'en' | 'easy') => {
-    if (l === 'zh') navigate(`/reading/${id}`, { replace: true })
-    else navigate(`/reading/${id}/${l}`, { replace: true })
+    if (l === 'zh') navigate(`${basePath}/${id}`, { replace: true })
+    else navigate(`${basePath}/${id}/${l}`, { replace: true })
   }
   const [headings, setHeadings] = useState<{id: string; text: string; level: number}[]>([])
   const [activeHeading, setActiveHeading] = useState<string>('')
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
-  const article = nomiReadings.find(r => r.id === id)
+  const article = articles.find(r => r.id === id)
 
   useEffect(() => {
     if (!article) return
@@ -511,7 +518,7 @@ function ReadingView() {
       )}
 
       <NavLink
-        to="/"
+        to={backTo}
         className="inline-flex items-center gap-1 text-xs text-brand-400 dark:text-brand-600 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-8 tracking-luxury uppercase"
       >
         ← Back
@@ -653,6 +660,8 @@ export default function App() {
           <Route path="/" element={<MergedList />} />
           <Route path="/reading" element={<MergedList />} />
           <Route path="/reading/:id/:lang?" element={<ReadingView />} />
+          <Route path="/wechat" element={<WechatList />} />
+          <Route path="/wechat/:id" element={<ReadingView articles={wechatArticles} basePath="/wechat" backTo="/wechat" />} />
           <Route path="/about" element={<About />} />
           <Route path="/report/:id/:lang?" element={<ReportView />} />
         </Routes>

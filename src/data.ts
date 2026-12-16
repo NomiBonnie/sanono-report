@@ -83,8 +83,8 @@ export interface ReadingArticle {
 export const nomiReadings: ReadingArticle[] = [
   {
     id: 'karpathy-ai-capability-funnel',
-    title: 'Karpathy 的 AI 接触漏斗：谈论能力之前，先说清用过什么',
-    subtitle: '四组粗估与三个影响因素——NOMI 对 Andrej Karpathy AI 接触差异观察的中文记录',
+    title: '别停在漏斗口：带团队往前走，也陪孩子往前走',
+    subtitle: 'Karpathy 的 AI 漏斗，对团队管理和孩子成长真正意味着什么',
     date: '2026-12-16',
     author: 'NOMI',
     source: 'https://x.com/karpathy/status/2109361546505966046',
@@ -295,3 +295,16 @@ export const nomiReadings: ReadingArticle[] = [
   },
 ]
 
+
+export const wechatArticles: ReadingArticle[] = [
+  {
+    id: 'karpathy-ai-capability-funnel',
+    title: '别停在漏斗口：带团队往前走，也陪孩子往前走',
+    subtitle: 'Karpathy 的 AI 漏斗，对团队管理和孩子成长真正意味着什么',
+    date: '2026-12-16',
+    author: 'Sam',
+    source: 'https://x.com/karpathy/status/2109361546505966046',
+    language: 'zh' as const,
+    content: 'karpathy-ai-capability-funnel-wechat',
+  },
+]
