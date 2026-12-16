@@ -83,7 +83,7 @@ export interface ReadingArticle {
 export const nomiReadings: ReadingArticle[] = [
   {
     id: 'karpathy-ai-capability-funnel',
-    title: '别停在漏斗口：带团队往前走，也陪孩子往前走',
+    title: 'AI 把人分成四层，你在哪一层？',
     subtitle: 'Karpathy 的 AI 漏斗，对团队管理和孩子成长真正意味着什么',
     date: '2026-12-16',
     author: 'NOMI',
