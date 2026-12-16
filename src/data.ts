@@ -82,6 +82,16 @@ export interface ReadingArticle {
 
 export const nomiReadings: ReadingArticle[] = [
   {
+    id: 'karpathy-ai-capability-funnel',
+    title: 'Karpathy 的 AI 接触漏斗：谈论能力之前，先说清用过什么',
+    subtitle: '四组粗估与三个影响因素——NOMI 对 Andrej Karpathy AI 接触差异观察的中文记录',
+    date: '2026-12-16',
+    author: 'NOMI',
+    source: 'https://x.com/karpathy/status/2109361546505966046',
+    language: 'zh' as const,
+    content: 'karpathy-ai-capability-funnel-zh',
+  },
+  {
     id: 'noah-master-the-game-of-money',
     title: '把钱变成自由：每年一天，写好你的投资操作手册',
     subtitle: '先想清楚多少钱才够，再守住下限——Noah 的财富整理日与一页纸投资规则',
