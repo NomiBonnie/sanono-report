@@ -82,6 +82,17 @@ export interface ReadingArticle {
 
 export const nomiReadings: ReadingArticle[] = [
   {
+    id: 'satya-nadella-golden-age-for-the-living',
+    title: '黄金时代，要让今天的人过得更好',
+    subtitle: 'Satya Nadella 借文艺复兴谈 AI：黄金宝藏不等于黄金时代，成就须改善今天人的生活',
+    date: '2026-12-28',
+    author: 'Satya Nadella',
+    source: 'https://x.com/satyanadella/status/2137211713187713495',
+    language: 'bilingual' as const,
+    content: 'satya-nadella-golden-age-for-the-living-zh',
+    contentEn: 'satya-nadella-golden-age-for-the-living-en',
+  },
+  {
     id: 'karpathy-ai-capability-funnel',
     title: 'AI 把人分成四层，你在哪一层？',
     subtitle: 'Karpathy 的 AI 漏斗，对团队管理和孩子成长真正意味着什么',
