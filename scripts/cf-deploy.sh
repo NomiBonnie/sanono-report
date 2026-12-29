@@ -10,6 +10,5 @@ export CLOUDFLARE_ACCOUNT_ID="abd70cd0575e6ebe933999645e6fddd2"
 export CF_PAGES=1
 
 npm run build
-echo "/* /index.html 200" > dist/_redirects
 npx wrangler pages deploy dist --project-name=sanono-report --commit-dirty=true
 echo "✅ Cloudflare Pages 部署完成: https://report.sanono.xyz"

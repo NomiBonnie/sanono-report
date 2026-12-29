@@ -4,6 +4,118 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { useState, useEffect, useCallback, useRef } from 'react'
 
+type ArticleLanguage = 'zh' | 'en' | 'easy'
+
+function useArticleBody(article: Report | ReadingArticle | undefined, lang: ArticleLanguage) {
+  const file = article && (lang === 'en' && article.contentEn ? article.contentEn : lang === 'easy' && article.contentEasy ? article.contentEasy : article.content)
+  const [body, setBody] = useState<{ file: string; content: string } | null>(null)
+
+  useEffect(() => {
+    if (!file) return
+    const controller = new AbortController()
+    async function load() {
+      try {
+        for (const directory of ['reports', 'readings']) {
+          const response = await fetch(`${import.meta.env.BASE_URL}${directory}/${file}.md?v=${__BUILD_TIME__}`, { signal: controller.signal })
+          // The SPA fallback can return index.html with a 200 for a missing file.
+          if (!response.ok || response.headers.get('content-type')?.includes('text/html')) continue
+          const content = await response.text()
+          if (!controller.signal.aborted) setBody({ file: file!, content })
+          return
+        }
+        throw new Error('Article not found')
+      } catch {
+        if (!controller.signal.aborted) setBody({ file: file!, content: 'Article not found.' })
+      }
+    }
+    void load()
+    return () => controller.abort()
+  }, [file])
+
+  return { content: body?.file === file ? body?.content ?? '' : '', loading: !!file && body?.file !== file }
+}
+
+function useArticleTitle(title: string | undefined, lang: ArticleLanguage, content: string, loading: boolean) {
+  const [articleTitle, setArticleTitle] = useState(title ?? 'Sanono Research')
+  useEffect(() => {
+    // Read the rendered H1 so Markdown escapes, links and entities match the article.
+    const heading = !loading && lang !== 'zh' ? document.querySelector('article.prose h1')?.textContent?.trim() : ''
+    const nextTitle = heading || title || 'Sanono Research'
+    document.title = nextTitle
+    setArticleTitle(nextTitle)
+    return () => { document.title = 'Sanono Research' }
+  }, [title, lang, content, loading])
+  return articleTitle
+}
+
+async function copyShareLink(url: string) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url)
+      return
+    }
+  } catch { /* Older webviews may only support the selection-based fallback. */ }
+  const previousFocus = document.activeElement
+  const textarea = document.createElement('textarea')
+  textarea.value = url
+  textarea.setAttribute('readonly', '')
+  textarea.style.cssText = 'position:fixed;left:-9999px;top:0'
+  document.body.appendChild(textarea)
+  try {
+    textarea.select()
+    if (!document.execCommand('copy')) throw new Error('Clipboard unavailable')
+  } finally {
+    textarea.remove()
+    if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true })
+  }
+}
+
+function ArticleShareButton({ article, lang, title }: { article: Report | ReadingArticle; lang: ArticleLanguage; title: string }) {
+  const availableLang = lang === 'en' && article.contentEn ? 'en' : lang === 'easy' && article.contentEasy ? 'easy' : 'zh'
+  const url = `https://report.sanono.xyz/share/${encodeURIComponent(article.id)}/${availableLang === 'zh' ? '' : `${availableLang}/`}`
+  const [feedback, setFeedback] = useState('')
+  const [busy, setBusy] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  async function share() {
+    if (busy) return
+    setBusy(true)
+    setFeedback('')
+    clearTimeout(timer.current)
+    try {
+      const shareNavigator = navigator as Navigator & { share?: (data: { title: string; text: string; url: string }) => Promise<void> }
+      if (typeof shareNavigator.share === 'function') {
+        try {
+          await shareNavigator.share({ title, text: article.subtitle, url })
+          return
+        } catch (error) {
+          if (error && typeof error === 'object' && 'name' in error && error.name === 'AbortError') return
+        }
+      }
+      await copyShareLink(url)
+      setFeedback('链接已复制')
+      timer.current = setTimeout(() => setFeedback(''), 2000)
+    } catch {
+      setFeedback('复制失败，请复制下方链接')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <span className="relative inline-flex items-center">
+      <button type="button" onClick={share} disabled={busy} className="rounded-md border border-brand-200 dark:border-brand-800 px-3 py-1 text-xs text-brand-600 dark:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50">
+        分享
+      </button>
+      <span role="status" aria-live="polite" className="absolute top-full right-0 z-40 mt-2 whitespace-nowrap text-xs text-brand-600 dark:text-brand-300">
+        {feedback && <span className="block rounded-md border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 px-3 py-2">{feedback}</span>}
+        {feedback.startsWith('复制失败') && <input aria-label="分享链接" readOnly value={url} onFocus={event => event.currentTarget.select()} className="mt-1 w-56 border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 p-2" />}
+      </span>
+    </span>
+  )
+}
+
 function ImageLightbox({ src, alt, onClose }: { src: string; alt?: string; onClose: () => void }) {
   const [scale, setScale] = useState(1)
   const [translate, setTranslate] = useState({ x: 0, y: 0 })
@@ -202,8 +314,6 @@ function ReportCard({ report }: { report: Report }) {
 function ReportView() {
   const { id, lang: langParam } = useParams()
   const navigate = useNavigate()
-  const [content, setContent] = useState<string>('')
-  const [loading, setLoading] = useState(true)
   const [headings, setHeadings] = useState<{id: string; text: string; level: number}[]>([])  
   const [activeHeading, setActiveHeading] = useState<string>('')
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
@@ -211,20 +321,12 @@ function ReportView() {
   const report = allReports.find(r => r.id === id)
   const basePath = `/report/${id}`
   const lang = (langParam === 'en' || langParam === 'easy') ? langParam : 'zh'
+  const { content, loading } = useArticleBody(report, lang)
+  const articleTitle = useArticleTitle(report?.title, lang, content, loading)
   const setLang = (l: 'zh' | 'en' | 'easy') => {
     if (l === 'zh') navigate(basePath, { replace: true })
     else navigate(`${basePath}/${l}`, { replace: true })
   }
-
-  useEffect(() => {
-    if (!report) return
-    const file = lang === 'en' && report.contentEn ? report.contentEn : lang === 'easy' && report.contentEasy ? report.contentEasy : report.content
-    setLoading(true)
-    fetch(`${import.meta.env.BASE_URL}reports/${file}.md?v=${__BUILD_TIME__}`)
-      .then(r => r.text())
-      .then(text => { setContent(text); setLoading(false) })
-      .catch(() => { setContent('Report not found.'); setLoading(false) })
-  }, [report, lang])
 
   // Extract headings from rendered content
   useEffect(() => {
@@ -309,6 +411,7 @@ function ReportView() {
         <p className="text-sm text-brand-500 font-light mb-1">{report.subtitle}</p>
         <div className="flex items-center gap-4 flex-wrap">
           <time className="text-xs text-brand-400 font-light">{report.date}</time>
+          <ArticleShareButton key={`${report.id}/${lang}`} article={report} lang={lang} title={articleTitle} />
           {(report.contentEn || report.contentEasy) && (
             <div className="flex rounded-md border border-brand-200 dark:border-brand-800 overflow-hidden">
               <button
@@ -426,8 +529,6 @@ function MergedList() {
 function ReadingView() {
   const { id, lang: langParam } = useParams()
   const navigate = useNavigate()
-  const [content, setContent] = useState<string>('')
-  const [loading, setLoading] = useState(true)
   const lang = (langParam === 'en' || langParam === 'easy') ? langParam : 'zh'
   const setLang = (l: 'zh' | 'en' | 'easy') => {
     if (l === 'zh') navigate(`/reading/${id}`, { replace: true })
@@ -437,16 +538,8 @@ function ReadingView() {
   const [activeHeading, setActiveHeading] = useState<string>('')
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null)
   const article = nomiReadings.find(r => r.id === id)
-
-  useEffect(() => {
-    if (!article) return
-    const file = lang === 'en' && article.contentEn ? article.contentEn : lang === 'easy' && article.contentEasy ? article.contentEasy : article.content
-    setLoading(true)
-    fetch(`${import.meta.env.BASE_URL}reports/${file}.md?v=${__BUILD_TIME__}`)
-      .then(r => r.text())
-      .then(text => { setContent(text); setLoading(false) })
-      .catch(() => { setContent('Article not found.'); setLoading(false) })
-  }, [article, lang])
+  const { content, loading } = useArticleBody(article, lang)
+  const articleTitle = useArticleTitle(article?.title, lang, content, loading)
 
   useEffect(() => {
     if (loading || !content) return
@@ -522,6 +615,7 @@ function ReadingView() {
         <div className="flex items-center gap-4 flex-wrap">
           <time className="text-xs text-brand-400 font-light">{article.date}</time>
           <span className="text-xs text-brand-400 font-light">by {article.author}</span>
+          <ArticleShareButton key={`${article.id}/${lang}`} article={article} lang={lang} title={articleTitle} />
           {article.source && (
             <a href={article.source} target="_blank" rel="noopener noreferrer" className="text-xs text-brand-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors underline underline-offset-2">
               Original →

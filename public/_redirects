@@ -1,1 +1,2 @@
-/* /index.html 200
+# HashRouter routes live in the URL fragment; no server rewrite is needed.
+# Serve /share/ and other static assets directly. The build also emits 404.html.
