@@ -3,6 +3,7 @@ import { nomiReports, nomiReadings, type Report, type ReadingArticle } from './d
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { MarkdownLink, NoteProvider } from './NotePopover'
 
 type ArticleLanguage = 'zh' | 'en' | 'easy'
 
@@ -70,9 +71,9 @@ async function copyShareLink(url: string) {
   }
 }
 
-function ArticleShareButton({ article, lang, title }: { article: Report | ReadingArticle; lang: ArticleLanguage; title: string }) {
+function ArticleShareButton({ article, kind, lang, title }: { article: Report | ReadingArticle; kind: 'reading' | 'report'; lang: ArticleLanguage; title: string }) {
   const availableLang = lang === 'en' && article.contentEn ? 'en' : lang === 'easy' && article.contentEasy ? 'easy' : 'zh'
-  const url = `https://report.sanono.xyz/share/${encodeURIComponent(article.id)}/${availableLang === 'zh' ? '' : `${availableLang}/`}`
+  const url = `https://report.sanono.xyz/${kind}/${encodeURIComponent(article.id)}${availableLang === 'zh' ? '' : `/${availableLang}`}`
   const [feedback, setFeedback] = useState('')
   const [busy, setBusy] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -411,7 +412,7 @@ function ReportView() {
         <p className="text-sm text-brand-500 font-light mb-1">{report.subtitle}</p>
         <div className="flex items-center gap-4 flex-wrap">
           <time className="text-xs text-brand-400 font-light">{report.date}</time>
-          <ArticleShareButton key={`${report.id}/${lang}`} article={report} lang={lang} title={articleTitle} />
+          <ArticleShareButton key={`${report.id}/${lang}`} article={report} kind="report" lang={lang} title={articleTitle} />
           {(report.contentEn || report.contentEasy) && (
             <div className="flex rounded-md border border-brand-200 dark:border-brand-800 overflow-hidden">
               <button
@@ -457,6 +458,7 @@ function ReportView() {
       ) : (
         <article className="prose">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+            a: MarkdownLink,
             img: ({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => {
               const base = import.meta.env.BASE_URL
               const fixedSrc = src && src.startsWith('/') ? `${base}${src.slice(1)}` : src
@@ -615,7 +617,7 @@ function ReadingView() {
         <div className="flex items-center gap-4 flex-wrap">
           <time className="text-xs text-brand-400 font-light">{article.date}</time>
           <span className="text-xs text-brand-400 font-light">by {article.author}</span>
-          <ArticleShareButton key={`${article.id}/${lang}`} article={article} lang={lang} title={articleTitle} />
+          <ArticleShareButton key={`${article.id}/${lang}`} article={article} kind="reading" lang={lang} title={articleTitle} />
           {article.source && (
             <a href={article.source} target="_blank" rel="noopener noreferrer" className="text-xs text-brand-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors underline underline-offset-2">
               Original →
@@ -668,6 +670,7 @@ function ReadingView() {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              a: MarkdownLink,
               img: ({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => {
                 const base = import.meta.env.BASE_URL
                 const fixedSrc = src && src.startsWith('/') ? `${base}${src.slice(1)}` : src
@@ -738,18 +741,22 @@ function About() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <div className="min-h-screen">
       <Header />
       <Tabs />
       <main className="max-w-4xl mx-auto px-6 py-8">
-        <Routes>
-          <Route path="/" element={<MergedList />} />
-          <Route path="/reading" element={<MergedList />} />
-          <Route path="/reading/:id/:lang?" element={<ReadingView />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/report/:id/:lang?" element={<ReportView />} />
-        </Routes>
+        <NoteProvider key={pathname}>
+          <Routes>
+            <Route path="/" element={<MergedList />} />
+            <Route path="/reading" element={<MergedList />} />
+            <Route path="/reading/:id/:lang?" element={<ReadingView />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/report/:id/:lang?" element={<ReportView />} />
+            <Route path="*" element={<div className="py-20 text-center text-brand-400">Page not found. <NavLink to="/" className="underline">Back to research</NavLink></div>} />
+          </Routes>
+        </NoteProvider>
       </main>
       <footer className="border-t border-brand-100 dark:border-brand-900 py-8 mt-16">
         <div className="max-w-4xl mx-auto px-6 text-center">

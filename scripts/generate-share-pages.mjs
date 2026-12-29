@@ -78,6 +78,8 @@ function plainText(node) {
   if (node.type === 'html') return node.value
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '')
+  // Links (including [label](#note "explanation")) contribute only visible
+  // children. URLs and title attributes must never leak into share descriptions.
   if (node.children) return node.children.map(plainText).join('')
   if (node.type === 'break') return ' '
   return node.value ?? ''
@@ -167,9 +169,9 @@ async function imageFor(tree, filename, label) {
   }
 }
 
-function renderPage({ title, description, image, url, destination, lang, date }) {
+function renderMetadata({ title, description, image, url, lang, date }) {
   const meta = (attribute, name, value) => `    <meta ${attribute}="${escapeHtml(name)}" content="${escapeHtml(value)}" />`
-  const tags = [
+  return [
     meta('name', 'description', description),
     ...Object.entries({ 'og:title': title, 'og:description': description, 'og:image': image, 'og:url': url,
       'og:type': 'article', 'og:site_name': brand, 'og:locale': lang === 'en' ? 'en_US' : 'zh_CN',
@@ -177,6 +179,21 @@ function renderPage({ title, description, image, url, destination, lang, date })
     ...Object.entries({ 'twitter:card': 'summary_large_image', 'twitter:title': title,
       'twitter:description': description, 'twitter:image': image }).map(([key, value]) => meta('name', key, value)),
   ].join('\n')
+}
+
+function renderArticleShell(template, page) {
+  // Reuse Vite's entry verbatim apart from metadata. Its absolute asset paths
+  // already include the deployment base (/ or /sanono-report/), even at depth.
+  return template
+    .replace(/<html\b[^>]*>/i, `<html lang="${page.lang === 'en' ? 'en' : 'zh-CN'}">`)
+    .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(page.title)} · ${brand}</title>`)
+    .replace(/\s*<meta\b[^>]*(?:name|property)=["'](?:description|og:[^"']+|twitter:[^"']+|article:[^"']+)["'][^>]*>/gi, '')
+    .replace(/\s*<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
+    .replace(/<\/head>/i, () => `${renderMetadata(page)}\n    <link rel="canonical" href="${escapeHtml(page.url)}" />\n  </head>`)
+}
+
+function renderPage({ title, description, image, url, destination, lang, date }) {
+  const tags = renderMetadata({ title, description, image, url, lang, date })
   return `<!doctype html>
 <html lang="${lang === 'en' ? 'en' : 'zh-CN'}">
   <head>
@@ -219,6 +236,9 @@ ${tags}
 
 async function main() {
   if (!await isFile(path.join(publicDir, 'og-default.jpg'))) throw new Error('Missing public/og-default.jpg')
+  const entryPath = path.join(root, 'dist/index.html')
+  if (!await isFile(entryPath)) throw new Error('Missing dist/index.html; run vite build before generating article pages')
+  const template = await readFile(entryPath, 'utf8')
   const pages = []
   for (const article of await readArticles()) {
     for (const [lang, field] of [['zh', 'content'], ['en', 'contentEn'], ['easy', 'contentEasy']]) {
@@ -229,19 +249,27 @@ async function main() {
       const title = (lang !== 'zh' && heading && cleanText(heading)) || article.title
       const suffix = lang === 'zh' ? '' : `${lang}/`
       const sharePath = `/share/${article.id}/${suffix}`
-      pages.push({ sharePath, html: renderPage({ title, description: descriptionFor(tree, article, lang),
-        image: await imageFor(tree, filename, `${article.id}/${lang}`), url: `${site}${sharePath}`,
-        destination: `${site}/#/${article.kind}/${article.id}${lang === 'zh' ? '' : `/${lang}`}`, lang, date: article.date }) })
+      const articlePath = `/${article.kind}/${article.id}${lang === 'zh' ? '' : `/${lang}`}`
+      const page = { title, description: descriptionFor(tree, article, lang),
+        image: await imageFor(tree, filename, `${article.id}/${lang}`), url: `${site}${articlePath}`,
+        destination: `${site}${articlePath}`, lang, date: article.date }
+      pages.push({ sharePath, articlePath, share: renderPage(page), shell: renderArticleShell(template, page) })
     }
   }
   // Validate all bodies before writing any pages; a missing translation fails the build.
-  for (const { sharePath, html } of pages) {
-    const directory = path.join(root, 'dist', sharePath)
+  async function writePage(route, html) {
+    const directory = path.join(root, 'dist', route)
     await mkdir(directory, { recursive: true })
     await writeFile(path.join(directory, 'index.html'), html)
-    console.log(`[share] dist${sharePath}index.html`)
   }
+  for (const { sharePath, articlePath, share, shell } of pages) {
+    await writePage(sharePath, share)
+    await writePage(articlePath, shell)
+  }
+  // These existing navigation routes should also work on a direct request.
+  for (const route of ['/about', '/reading']) await writePage(route, template)
   console.log(`[share] Generated ${pages.length} share pages.`)
+  console.log(`[articles] Generated ${pages.length} article shells, plus /about and /reading.`)
 }
 
 main().catch(error => { console.error(`[share] ${error.message}`); process.exitCode = 1 })

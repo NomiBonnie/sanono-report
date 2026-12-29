@@ -1,2 +1,3 @@
-# HashRouter routes live in the URL fragment; no server rewrite is needed.
-# Serve /share/ and other static assets directly. The build also emits 404.html.
+# No catch-all rewrite: avoid the previously rejected /index.html loop.
+# Article routes and /share/ are static directories. Unknown paths render the
+# built SPA via /404.html on Cloudflare Pages and GitHub Pages (HTTP 404).
