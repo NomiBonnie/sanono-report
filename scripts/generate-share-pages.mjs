@@ -262,14 +262,20 @@ async function main() {
     await mkdir(directory, { recursive: true })
     await writeFile(path.join(directory, 'index.html'), html)
   }
+  async function writeArticleShell(route, html) {
+    await writePage(route, html)
+    // Static hosts resolve /reading/id and /reading/id/en to these files
+    // without first redirecting to the corresponding directory URL.
+    await writeFile(`${path.join(root, 'dist', route)}.html`, html)
+  }
   for (const { sharePath, articlePath, share, shell } of pages) {
     await writePage(sharePath, share)
-    await writePage(articlePath, shell)
+    await writeArticleShell(articlePath, shell)
   }
   // These existing navigation routes should also work on a direct request.
   for (const route of ['/about', '/reading']) await writePage(route, template)
   console.log(`[share] Generated ${pages.length} share pages.`)
-  console.log(`[articles] Generated ${pages.length} article shells, plus /about and /reading.`)
+  console.log(`[articles] Generated ${pages.length} article shells and extensionless-route copies, plus /about and /reading.`)
 }
 
 main().catch(error => { console.error(`[share] ${error.message}`); process.exitCode = 1 })

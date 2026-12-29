@@ -43,6 +43,8 @@ async function fixture(t, { markdown, image = true, content = 'body', directory 
     run: () => spawnSync(process.execPath, [path.join(root, 'scripts/generate-share-pages.mjs')], { encoding: 'utf8' }),
     html: (suffix = '') => readFile(path.join(root, `dist/share/fixture/${suffix}index.html`), 'utf8'),
     shell: (suffix = '') => readFile(path.join(root, `dist/${kind}/fixture/${suffix}index.html`), 'utf8'),
+    extensionlessShell: (suffix = '') => readFile(path.join(root,
+      suffix ? `dist/${kind}/fixture/${suffix.replace(/\/$/, '')}.html` : `dist/${kind}/fixture.html`), 'utf8'),
   }
 }
 
@@ -109,6 +111,7 @@ for (const base of ['/', '/sanono-report/']) {
       assert.equal(result.status, 0, result.stderr)
       for (const suffix of ['', 'en/', 'easy/']) {
         const html = await f.shell(suffix)
+        assert.equal(await f.extensionlessShell(suffix), html)
         const url = `https://report.sanono.xyz/${kind}/fixture${suffix ? '/' + suffix.slice(0, -1) : ''}`
         assert.ok(html.includes(`src="${base}assets/app.js"`))
         assert.ok(html.includes(`href="${base}assets/app.css"`))
