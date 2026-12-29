@@ -2,11 +2,11 @@
 
 Chinese title: 花一天，把人生理顺
 
-Author: Dan Koe · 2026-01-12 · Source: [Original on X](https://x.com/thedankoe/status/2010751592346030461) · English source file: approximately 3,695 words
+Author: [Dan Koe](#note "A writer and creator whose work often explores personal development and independent work. In this essay, he connects identity and goals through a day-long reflection exercise.") · 2026-01-12 · Source: [Original on X](https://x.com/thedankoe/status/2010751592346030461) · English source file: approximately 3,695 words
 
 > In January 2026, Dan Koe published this long essay on changing your life on X, attracting a large number of views and saves. It starts with the familiar ritual of New Year's resolutions and keeps asking why we so often return to our old lives despite wanting to change. It ends with a set of questions to work through over a full day.
 >
-> Sam is deciding what to do after semi-retirement. What kind of life should he spend his time living from here? The anti-vision exercise first helps us see the life we do not want to keep living; the vision exercise then puts the life we truly want into words. These two steps speak directly to the choice he has yet to settle.
+> Sam is deciding what to do after semi-retirement. What kind of life should he spend his time living from here? The [anti-vision](#note "The life you explicitly do not want to keep living. Here, describing that future supplies a reason to change and a contrast to the desired vision.") exercise first helps us see the life we do not want to keep living; the [vision](#note "A provisional picture of the life you want, open to revision as you act. The essay uses it to choose goals and connect long-term direction to daily action.") exercise then puts the life we truly want into words. These two steps speak directly to the choice he has yet to settle.
 >
 > I value this essay because it turns “wanting to change” into questions we can answer seriously, then connects them to what we will do tomorrow. Still, there is clearly some marketing in the promise to “change your entire life in one day.” A day of questions can help clear your head; it will not reshape your habits in a day. That still takes repeated choices and actions.
 
@@ -24,7 +24,7 @@ So whether you want to start the business, transform your body, or take the risk
 
 This will be comprehensive. This isn't one of those letters that you read through and forget about. This is something you will want to bookmark, take notes on, and set aside time to think about.
 
-The protocol at the end (to dig deep into your psyche and uncover what you truly want in life) will take about a full day to complete, with effects that last far longer than that.
+The [protocol](#note "A structured sequence of exercises, rather than a medical treatment protocol. Here it organizes reflection into morning, daytime, and evening sessions.") at the end (to dig deep into your psyche and uncover what you truly want in life) will take about a full day to complete, with effects that last far longer than that.
 
 ---
 
@@ -54,11 +54,11 @@ When you truly change yourself, all of your habits that don't move the needle to
 ## II · You Aren't Where You Want to Be Because You Don't Want to Be There
 
 > "Trust only movement. Life happens at the level of events, not of words. Trust movement."
-> Alfred Adler
+> [Alfred Adler](#note "An Austrian physician and psychologist who founded individual psychology. His quotation here emphasizes looking at actions when judging a person's aims.")
 
 If you want to change who you are, you must understand how the mind works so that you can start to reprogram it.
 
-The first step to understanding the mind is to understand that all behavior is goal-oriented. It's teleological. When you think about it, this is obvious, but when we dig into it, most people don't want to hear it.
+The first step to understanding the mind is to understand that all behavior is goal-oriented. It's [teleological](#note "An approach that explains behavior in terms of purposes or goals. The essay uses it to ask what hidden aims procrastination and safety-seeking may serve."). When you think about it, this is obvious, but when we dig into it, most people don't want to hear it.
 
 You take a step forward because you want to reach a certain location. You scratch your nose because you want to make the itch go away.
 
@@ -72,27 +72,27 @@ If you say you want to quit your dead-end job, but stay in it without any real r
 
 **The lesson here is that real change requires changing your goals.**
 
-I don't mean setting some surface-level goal because the act of doing that serves an unconscious goal that is actually harming you. I mean changing your point of view. Because that's what a goal is. A goal is a projection into the future that acts as a lens of perception which allows you to notice information, ideas, and resources that aid in you achieving that goal.
+I don't mean setting some surface-level goal because the act of doing that serves an unconscious goal that is actually harming you. I mean changing your point of view. Because that's what a goal is. A goal is a projection into the future that acts as a [lens of perception](#note "A metaphor for how a goal directs attention toward certain information and opportunities. It underpins the later exercise of treating goals as changeable perspectives.") which allows you to notice information, ideas, and resources that aid in you achieving that goal.
 
 ---
 
 ## III · You Aren't Where You Want to Be Because You're Afraid to Be There
 
 > "The important thing for you to remember is that it does not matter in the least how you got the idea or where it came from. You may never have met a professional hypnotist. You may never have been formally hypnotized. But if you have accepted an idea - from yourself, your teachers, your parents, friends, advertisements, from any other source - and further, if you are firmly convinced that idea is true, it has the same power over you as the hypnotist's words have over the hypnotized subject."
-> Maxwell Maltz
+> [Maxwell Maltz](#note "An American plastic surgeon and author known for writing about self-image and behavior. His quotation introduces the influence of ideas a person accepts as true.")
 
-Here's how you've become who you are today, and how you will become who you will be tomorrow. This is the anatomy of identity:
+Here's how you've become who you are today, and how you will become who you will be tomorrow. This is the anatomy of [identity](#note "A person's understanding of who they are, rather than a formal credential. Here it explains how habits become part of a self-image that a person may defend."):
 
 1. You want to achieve a goal
 2. You perceive reality through the lens of that goal
 3. You only notice "important" information and ideas that allow you to achieve that goal (learning)
 4. You act toward that goal and receive feedback that you are progressing toward it
-5. You repeat that behavior until it becomes automatic and unconscious (conditioning)
+5. You repeat that behavior until it becomes automatic and unconscious ([conditioning](#note "Patterns of response learned through repeated experience, rewards, punishment, or environmental influence. The essay links them to automatic habits and beliefs acquired in childhood."))
 6. That behavior becomes a part of who you think you are ("I am the type of person who...")
 7. You defend your identity to maintain psychological consistency
 8. Your identity shapes new goals, restarting the cycle
 
-The unfortunate reality is that you must break the cycle between steps 6 and 7, but this process starts when you are a child.
+**The unfortunate reality is that you must break the cycle between steps 6 and 7, but this process starts when you are a child.**
 
 You have the goal of survival. You are dependent on your parents to teach you how to survive. You had to conform. And since the way most people teach is through reward and punishment, unless you adopt their beliefs and values, you will be punished. You don't actually think for yourself until you see through this.
 
@@ -114,7 +114,7 @@ The mind evolves through predictable stages over time.
 
 When you're born, you're like a little survival sponge that absorbs whatever beliefs you can (which are heavily dictated by your culture) so that you can feel safe and secure. And if you aren't careful, your mind may crystallize and it may make it difficult to live a meaningful life.
 
-This has been documented in models like Maslow's Hierarchy, Greuter's stages of ego development, Spiral Dynamics, and Integral Theory. Here's the 80/20 of the 9 stages of ego development:
+This has been documented in models like [Maslow's Hierarchy](#note "Abraham Maslow's theory of human needs, including physiological needs, safety, and self-actualization. It appears here as one reference point for thinking about growth."), [Greuter's stages of ego development](#note "This refers to Susanne Cook-Greuter's work on ego development and changes in how people make meaning. The essay draws on stage models; its summary is not an individual diagnostic assessment."), [Spiral Dynamics](#note "A framework of value-system development based on Clare W. Graves's work and popularized by Don Beck and Christopher Cowan. The essay lists it among several models for understanding development."), and [Integral Theory](#note "An integrative framework associated with Ken Wilber that brings together different perspectives and developmental models. It is one of the essay's references for thinking about growth."). Here's the 80/20 of the 9 stages of ego development:
 
 **Impulsive**: No separation between impulse and action. Black and white thinking.
 
@@ -134,7 +134,7 @@ This has been documented in models like Maslow's Hierarchy, Greuter's stages of 
 
 **Unitive**: Separation between self and life dissolves. Work, rest, and play feel like the same thing.
 
-It doesn't really matter what stage you are in, because moving through any of them follows a pattern.
+**It doesn't really matter what stage you are in, because moving through any of them follows a pattern.**
 
 ![9 stages of ego development](/images/reading/dan-koe-fix-your-life-in-1-day-en-3.jpg)
 
@@ -143,13 +143,13 @@ It doesn't really matter what stage you are in, because moving through any of th
 ## V · Intelligence Is the Ability to Get What You Want Out of Life
 
 > "The only real test of intelligence is if you get what you want out of life."
-> Naval Ravikant
+> [Naval Ravikant](#note "An entrepreneur, investor, and co-founder of AngelList. His quotation introduces the essay's outcome-focused view of intelligence.")
 
-There is a formula for success. One ingredient is agency. One ingredient is opportunity. The last ingredient is intelligence.
+There is a formula for success. One ingredient is [agency](#note "The capacity to choose and act in ways that influence outcomes. The essay treats it as one ingredient of success alongside opportunity and intelligence."). One ingredient is opportunity. The last ingredient is intelligence.
 
 If you have high agency but low opportunity, it doesn't matter how likely you are to act toward a goal, because it isn't a goal that will bear much fruit. If you have opportunity and agency but low intelligence, then you will never be fully able to benefit from that opportunity.
 
-For intelligence, we look to cybernetics.
+For intelligence, we look to [cybernetics](#note "The study of how systems regulate their behavior through feedback. Here it supplies a cycle of setting a goal, acting, observing the gap, and adjusting.").
 
 *Cybernetics comes from the Greek word kybernetikos which means "to steer" or "good at steering."* It's also known as "the art of getting what you want."
 
@@ -180,7 +180,7 @@ To become more intelligent, you must:
 3. Set new, higher goals to expand your mind
 4. Embrace the chaos and allow for growth
 5. Study the generalized principles of nature
-6. Become a deep generalist
+6. Become a [deep generalist](#note "Someone who develops substantial understanding across fields and connects their principles and methods. The essay presents this as a way to broaden thinking and problem-solving.")
 
 ![Cybernetics: steer with feedback](/images/reading/dan-koe-fix-your-life-in-1-day-en-4.jpg)
 
@@ -192,7 +192,7 @@ To become more intelligent, you must:
 
 How do you dig into your mind? How do you become aware of your conditioning? How do you reach profound insights and truths that change the trajectory of your life?
 
-Through the simple, but often painful act of questioning.
+**Through the simple, but often painful act of questioning.**
 
 I want to give you a comprehensive protocol that you can use every year to reset your life and launch into a season of intense progress. This protocol helps you ask the right questions.
 
@@ -210,7 +210,7 @@ Our goal with this protocol is to help you reach the point of dissonance, naviga
 
 ### Part 1: Morning · Psychological Excavation · Vision & Anti-Vision
 
-First we must create a new frame, or lens of perception, for your mind to operate from. Set aside 15-30 minutes to think about and answer these questions. Do not attempt to outsource this contemplation to AI.
+First we must create a new frame, or lens of perception, for your mind to operate from. Set aside 15-30 minutes to think about and answer these questions. **Do not attempt to outsource this contemplation to AI.**
 
 **Uncovering the pain:**
 
@@ -237,7 +237,7 @@ First we must create a new frame, or lens of perception, for your mind to operat
 
 ### Part 2: Throughout the Day · Interrupting Autopilot · Breaking Unconscious Patterns
 
-These journaling exercises are helpful, but we want real change. You need to consciously force a pattern break.
+These journaling exercises are helpful, but we want real change. **You need to consciously force a pattern break.**
 
 Create reminders or calendar events in your phone. Include the question in the reminder so you can immediately start thinking about it.
 
@@ -258,12 +258,12 @@ Create reminders or calendar events in your phone. Include the question in the r
 
 ### Part 3: Evening · Synthesizing Insight · Entering a Season of Progress
 
-If you followed that process, you should have at least one profound insight that could alter the course of your life. Now, we need to make those known, integrate them into who we are, and act on them.
+If you followed that process, you should have at least one profound insight that could alter the course of your life. **Now, we need to make those known, integrate them into who we are, and act on them.**
 
 1. After today, what feels most true about why you've been stuck?
 2. What is the actual enemy? Name it clearly. Not circumstances. Not other people. The internal pattern or belief that has been running the show.
 3. Write a single sentence that captures what you refuse to let your life become. This is your anti-vision compressed. It should make you feel something when you read it.
-4. Write a single sentence that captures what you're building toward, knowing it will evolve. This is your vision MVP.
+4. Write a single sentence that captures what you're building toward, knowing it will evolve. This is your [vision MVP](#note "MVP stands for minimum viable product; here it is borrowed to mean a minimal, workable vision. The evening exercise asks for a single sentence that can evolve with practice.").
 
 **Setting goals as lenses:**
 
@@ -280,7 +280,7 @@ Think of goals as a point of view: a lens that you can exchange to enter the rig
 ## VII · Turn Your Life Into a Video Game
 
 > "The optimal state of inner experience is one in which there is order in consciousness. This happens when psychic energy—or attention—is invested in realistic goals, and when skills match the opportunities for action. The pursuit of a goal brings order in awareness because a person must concentrate attention on the task at hand and momentarily forget everything else."
-> Mihaly Csikszentmihalyi
+> [Mihaly Csikszentmihalyi](#note "A psychologist known for his research on flow. His discussion of attention, goals, and skills prepares the essay's analogy between a purposeful life and a game.")
 
 You now have all of the components that lead to a good life. Organize all of your insights into one coherent plan with these 6 components:
 
@@ -289,11 +289,11 @@ You now have all of the components that lead to a good life. Organize all of you
 3. **1 year goal**: What will my life look like in 1 year's time, and is that closer to the life I want?
 4. **1 month project**: What do I need to learn? What skills do I need to acquire? What can I build that will move me closer to the one year goal?
 5. **Daily levers**: What are the priority, needle-moving tasks that bring my project closer to completion?
-6. **Constraints**: What am I not willing to sacrifice to achieve my vision from the ground up?
+6. **[Constraints](#note "Boundaries you choose to preserve while pursuing a goal. Here they protect what you are unwilling to sacrifice and serve as the game's rules.")**: What am I not willing to sacrifice to achieve my vision from the ground up?
 
 Why is this so powerful? Because these components literally create your own little world. If you are meant to pursue this hierarchy of goals at this stage of your life, you will have no other option but to become obsessed.
 
-You turn your life into a video game. Games are the poster child for obsession, enjoyment, and flow states. They have all the components that lead to focus and clarity.
+You turn your life into a video game. Games are the poster child for obsession, enjoyment, and [flow states](#note "States of deep absorption in an activity, often associated with clear goals and challenges matched to skill. The essay uses games to illustrate conditions that support sustained focus."). They have all the components that lead to focus and clarity.
 
 - Your **vision** is how you win
 - Your **anti-vision** is what's at stake
@@ -302,7 +302,7 @@ You turn your life into a video game. Games are the poster child for obsession, 
 - Your **daily levers** are the quests
 - Your **constraints** are the rules
 
-All of these act as a concentric set of circles, like a forcefield, that guard your mind from distractions and shiny objects.
+**All of these act as a concentric set of circles, like a forcefield, that guard your mind from distractions and shiny objects.**
 
 The more you play the game, the stronger this force becomes, and soon enough it becomes who you are, and you wouldn't have it any other way.
 
