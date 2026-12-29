@@ -67,6 +67,45 @@
 .dark .note-trigger { text-decoration-color: #857d70; }
 .dark .note-popup { background: #27241f; color: #eee7dc; border-color: #504a40; box-shadow: 0 4px 18px rgb(0 0 0 / 25%); }
 
+/* Inclusive OR: phones/tablets, plus short WeChat windows, split views and landscape.
+   Keep these overrides after Tailwind utilities so desktop classes stay unchanged. */
+@media (max-width: 768px), (max-height: 700px) {
+  .site-header, .site-tabs {
+    position: static;
+    top: auto;
+  }
+  /* 35px masthead + 27px tabs = 62px at the default 16px root font size. */
+  .masthead-row { padding-top: 0.1875rem; padding-bottom: 0.1875rem; }
+  .masthead-title { @apply text-lg; }
+  .theme-toggle { @apply w-7 h-7 shrink-0; }
+  .site-tabs a { @apply py-1; }
+
+  .article-main { @apply pt-4; }
+  .article-back, .article-intro { @apply mb-4; }
+  .article-title { @apply text-xl; }
+  .article-heading, .article-subtitle { @apply mb-1; }
+  .article-meta { @apply gap-2; }
+  .article-view .prose > h1:first-child { @apply text-2xl mt-4 mb-4; }
+
+  /* Feedback occupies its own final flex row, so it cannot escape the viewport
+     or cover the language controls when metadata wraps. */
+  .article-share { display: contents; }
+  .article-share-feedback {
+    position: static;
+    top: auto;
+    right: auto;
+    order: 1;
+    flex-basis: 100%;
+    min-width: 0;
+    margin-top: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Keep the empty live region available to assistive technology without a flex gap. */
+  .article-share-feedback:empty { position: absolute; }
+  .article-share-feedback input { max-width: 100%; }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }

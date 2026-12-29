@@ -105,11 +105,11 @@ function ArticleShareButton({ article, kind, lang, title }: { article: Report | 
   }
 
   return (
-    <span className="relative inline-flex items-center">
+    <span className="article-share relative inline-flex items-center">
       <button type="button" onClick={share} disabled={busy} className="rounded-md border border-brand-200 dark:border-brand-800 px-3 py-1 text-xs text-brand-600 dark:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50">
         分享
       </button>
-      <span role="status" aria-live="polite" className="absolute top-full right-0 z-40 mt-2 whitespace-nowrap text-xs text-brand-600 dark:text-brand-300">
+      <span role="status" aria-live="polite" className="article-share-feedback absolute top-full right-0 z-40 mt-2 whitespace-nowrap text-xs text-brand-600 dark:text-brand-300">
         {feedback && <span className="block rounded-md border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 px-3 py-2">{feedback}</span>}
         {feedback.startsWith('复制失败') && <input aria-label="分享链接" readOnly value={url} onFocus={event => event.currentTarget.select()} className="mt-1 w-56 border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 p-2" />}
       </span>
@@ -233,16 +233,16 @@ function useTheme() {
 function Header() {
   const { dark, toggle } = useTheme()
   return (
-    <header className="border-b border-brand-200 dark:border-brand-800 bg-brand-50/80 dark:bg-brand-950/80 backdrop-blur-xl sticky top-0 z-50">
-      <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="site-header border-b border-brand-200 dark:border-brand-800 bg-brand-50/80 dark:bg-brand-950/80 backdrop-blur-xl sticky top-0 z-50">
+      <div className="masthead-row max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
         <NavLink to="/" className="block">
-          <h1 className="text-2xl font-light tracking-wide uppercase" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+          <h1 className="masthead-title text-2xl font-light tracking-wide uppercase" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
             The Deep Research
           </h1>
         </NavLink>
         <button
           onClick={toggle}
-          className="w-9 h-9 flex items-center justify-center rounded-full border border-brand-200 dark:border-brand-800 text-brand-400 dark:text-brand-500 hover:text-brand-600 dark:hover:text-brand-300 hover:border-brand-300 dark:hover:border-brand-700 transition-all"
+          className="theme-toggle w-9 h-9 flex items-center justify-center rounded-full border border-brand-200 dark:border-brand-800 text-brand-400 dark:text-brand-500 hover:text-brand-600 dark:hover:text-brand-300 hover:border-brand-300 dark:hover:border-brand-700 transition-all"
           aria-label="Toggle theme"
         >
           {dark ? (
@@ -262,7 +262,7 @@ function Tabs() {
     { to: '/about', label: 'About' },
   ]
   return (
-    <nav className="border-b border-brand-100 dark:border-brand-900 bg-brand-50/80 dark:bg-brand-950/80 backdrop-blur-xl sticky top-[57px] z-40">
+    <nav className="site-tabs border-b border-brand-100 dark:border-brand-900 bg-brand-50/80 dark:bg-brand-950/80 backdrop-blur-xl sticky top-[57px] z-40">
       <div className="max-w-4xl mx-auto px-6 flex gap-8">
         {tabs.map(t => (
           <NavLink
@@ -370,7 +370,7 @@ function ReportView() {
   if (!report) return <div className="py-20 text-center text-brand-400">Report not found</div>
 
   return (
-    <div className="relative">
+    <div className="article-view relative">
       {/* Mini chapter nav - desktop only: right side dots */}
       {headings.length > 0 && (
         <nav className="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-center gap-2">
@@ -398,19 +398,19 @@ function ReportView() {
 
       <NavLink
         to="/"
-        className="inline-flex items-center gap-1 text-xs text-brand-400 dark:text-brand-600 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-8 tracking-luxury uppercase"
+        className="article-back inline-flex items-center gap-1 text-xs text-brand-400 dark:text-brand-600 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-8 tracking-luxury uppercase"
       >
         ← Back
       </NavLink>
-      <div className="mb-8">
-        <div className="flex items-baseline justify-between mb-2">
-          <h2 className="text-2xl font-light tracking-tight">{report.title}</h2>
+      <div className="article-intro mb-8">
+        <div className="article-heading flex items-baseline justify-between mb-2">
+          <h2 className="article-title text-2xl font-light tracking-tight">{report.title}</h2>
           {report.score && (
             <span className="text-sm font-mono text-brand-400 ml-4">{report.score}</span>
           )}
         </div>
         <p className="text-sm text-brand-500 font-light mb-1">{report.subtitle}</p>
-        <div className="flex items-center gap-4 flex-wrap">
+        <div className="article-meta flex items-center gap-4 flex-wrap">
           <time className="text-xs text-brand-400 font-light">{report.date}</time>
           <ArticleShareButton key={`${report.id}/${lang}`} article={report} kind="report" lang={lang} title={articleTitle} />
           {(report.contentEn || report.contentEasy) && (
@@ -580,7 +580,7 @@ function ReadingView() {
   if (!article) return <div className="py-20 text-center text-brand-400">Article not found</div>
 
   return (
-    <div className="relative">
+    <div className="article-view relative">
       {headings.length > 0 && (
         <nav className="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-center gap-2">
           {headings.map((h) => (
@@ -607,14 +607,14 @@ function ReadingView() {
 
       <NavLink
         to="/"
-        className="inline-flex items-center gap-1 text-xs text-brand-400 dark:text-brand-600 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-8 tracking-luxury uppercase"
+        className="article-back inline-flex items-center gap-1 text-xs text-brand-400 dark:text-brand-600 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-8 tracking-luxury uppercase"
       >
         ← Back
       </NavLink>
-      <div className="mb-8">
-        <h2 className="text-2xl font-light tracking-tight mb-2">{article.title}</h2>
-        <p className="text-sm text-brand-500 font-light mb-2">{article.subtitle}</p>
-        <div className="flex items-center gap-4 flex-wrap">
+      <div className="article-intro mb-8">
+        <h2 className="article-title article-heading text-2xl font-light tracking-tight mb-2">{article.title}</h2>
+        <p className="article-subtitle text-sm text-brand-500 font-light mb-2">{article.subtitle}</p>
+        <div className="article-meta flex items-center gap-4 flex-wrap">
           <time className="text-xs text-brand-400 font-light">{article.date}</time>
           <span className="text-xs text-brand-400 font-light">by {article.author}</span>
           <ArticleShareButton key={`${article.id}/${lang}`} article={article} kind="reading" lang={lang} title={articleTitle} />
@@ -746,7 +746,7 @@ export default function App() {
     <div className="min-h-screen">
       <Header />
       <Tabs />
-      <main className="max-w-4xl mx-auto px-6 py-8">
+      <main className={`max-w-4xl mx-auto px-6 py-8 ${pathname.startsWith('/report/') || pathname.startsWith('/reading/') ? 'article-main' : ''}`}>
         <NoteProvider key={pathname}>
           <Routes>
             <Route path="/" element={<MergedList />} />
